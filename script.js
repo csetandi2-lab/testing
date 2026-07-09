@@ -14,7 +14,7 @@ form.addEventListener("submit", function (event) {
 })
 function displayTask() {
     taskcontainer.innerHTML = "";
-    tasks = JSON.parse(localStorage.getItem("tasks"));
+    tasks = JSON.parse(localStorage.getItem("tasks"))?JSON.parse(localStorage.getItem("tasks")):[];
     tasks.forEach(function (task, index) {
         taskcontainer.innerHTML = taskcontainer.innerHTML + `<div class="task">
                 <p style="${task.isCompleted ? 'text-decoration: line-through' : ''}">${task.taskname}</p>
